@@ -21,16 +21,12 @@
     const logos = document.querySelectorAll(
       '.land-brand-logo, .hero-main-img, .top-brand-logo, .brand-logo, .dash-footer-logo, .auth-logo-interactive img'
     );
+    const logoSrc = isDark
+      ? '/images/site-logo-vti.png?v=20261211clear'
+      : '/images/site-logo-vti-light.png?v=20261211light';
+    const logoMark = isDark ? 'site-logo-vti.png?v=20261211clear' : 'site-logo-vti-light.png?v=20261211light';
     logos.forEach(img => {
-      if (isDark) {
-        if (!img.src.includes('site-logo.png')) {
-          img.src = '/images/site-logo.png?v=20260924gold';
-        }
-      } else {
-        if (!img.src.includes('site-logo-original.png')) {
-          img.src = '/images/site-logo-original.png?v=20260924light';
-        }
-      }
+      if (!img.src.includes(logoMark)) img.src = logoSrc;
     });
 
     // Update all theme toggle buttons

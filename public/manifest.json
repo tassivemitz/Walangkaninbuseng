@@ -1,16 +1,16 @@
 {
-  "name": "Infinite Trading",
-  "short_name": "Infinite",
-  "description": "Infinite Trading — Financial Acceleration & Trading Platform",
+  "name": "Visionary Trading Investments",
+  "short_name": "VTI",
+  "description": "Visionary Trading Investments",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#070b14",
-  "theme_color": "#0f7a45",
+  "background_color": "#120229",
+  "theme_color": "#120229",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/images/site-logo.png",
+      "src": "/images/site-logo-vti.png?v=20261211vti",
       "sizes": "192x192 512x512",
       "type": "image/png",
       "purpose": "any maskable"

@@ -4,24 +4,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Desk · Infinite Trading</title>
+  <title>Desk · Visionary Trading Investments</title>
   <meta name="description"
-    content="Infinite Trading member dashboard — Member list, Code vault, Trade-in deposit, Wallet dashboard, and TradingView chart." />
+    content="Visionary Trading Investments member dashboard — Member list, Code vault, Trade-in deposit, Wallet dashboard, and TradingView chart." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <script src="/theme.js"></script>
-  <link rel="stylesheet" href="/styles.css?v=20261127tree1" />
+  <script src="/theme.js?v=20261211light"></script>
+  <link rel="stylesheet" href="/styles.css?v=20261211btn" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" href="/images/site-logo.png" />
-  <meta name="theme-color" content="#131a22" />
+  <link rel="icon" type="image/png" href="/images/site-logo-vti-solid.png?v=20261211clear" />
+  <meta name="theme-color" content="#120229" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Infinite Trading" />
-  <link rel="apple-touch-icon" href="/images/site-logo.png" />
+  <meta name="apple-mobile-web-app-title" content="Visionary Trading Investments" />
+  <link rel="apple-touch-icon" href="/images/site-logo-vti-solid.png?v=20261211clear" />
+  <style>
+    .feature-removed,
+    #sideCardVault,
+    #btnGenealogy,
+    #renewBox,
+    #rewardCountdownBox,
+    .binary-cap-card,
+    .trading-chart-card,
+    .m-card-ppt,
+    .m-card-binary,
+    .m-card-inppt,
+    #tradeinCalcPreview,
+    .wd-card.theme-binary,
+    #modalCodePurchase,
+    #modalProfitSharing,
+    #modalGenealogy,
+    button[data-cat="matching"] {
+      display: none !important;
+    }
+  </style>
 </head>
 
 <body class="dash-terminal-body">
@@ -44,7 +64,7 @@
       <!-- Brand Logo at Top of Sidebar -->
       <div class="dash-sidebar-brand">
         <a class="brand" href="/dashboard.html">
-          <img src="/images/site-logo.png" alt="Infinite Trading" class="brand-logo" />
+          <img src="/images/site-logo-vti.png?v=20261211clear" alt="Visionary Trading Investments" class="brand-logo" />
         </a>
       </div>
 
@@ -123,7 +143,7 @@
                   <polyline points="17 6 23 6 23 12" />
                 </svg>
               </span>
-              <span class="side-title">TRADE IN</span>
+              <span class="side-title">4DTF</span>
             </div>
             <span class="accordion-caret">▼</span>
           </div>
@@ -133,9 +153,8 @@
               <span>Deposit Package</span>
             </button>
             <div class="side-info-card">
-              <p style="margin:0 0 4px;"><strong>*Every 3 days cycle*</strong> — 120% ROI in 12 days (payouts every 3
-                days).</p>
-              <p style="margin:0;"><strong>*Minimum Deposit:*</strong> ₱1,000 per package.</p>
+              <p style="margin:0 0 4px;"><strong>*4DTF Plan*</strong> — daily wave for 4 days. Reinvest the same entry after wave 3 to claim wave 4. A reinvest is a new plan and pays no referral.</p>
+              <p style="margin:0;"><strong>*Entries:*</strong> ₱125, ₱250, ₱500, ₱1,000, ₱5,000, ₱10,000, ₱20,000.</p>
             </div>
           </div>
         </div>
@@ -166,16 +185,32 @@
         </button>
 
         <!-- 6. Profit Sharing Wallet CTA -->
-        <button type="button" class="side-cta-btn side-cta-alt" id="btnOpenProfitSharing"
-          style="border-color:rgba(46,213,158,0.35);">
+        <button type="button" class="side-cta-btn side-cta-alt" id="btnOpenInvite">
           <span class="side-cta-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
-              <path
-                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M19 8v6" />
+              <path d="M22 11h-6" />
             </svg>
           </span>
-          <span>PROFIT SHARING</span>
+          <span>INVITE FRIENDS</span>
+        </button>
+
+        <button type="button" class="side-cta-btn side-cta-alt" id="btnOpenLeaderboard"
+          style="border-color:rgba(245,196,81,0.35);">
+          <span class="side-cta-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 21h8" />
+              <path d="M12 17v4" />
+              <path d="M7 4h10v5a5 5 0 0 1-10 0z" />
+              <path d="M17 6h2a2 2 0 0 1 0 4h-2" />
+              <path d="M7 6H5a2 2 0 0 0 0 4h2" />
+            </svg>
+          </span>
+          <span>LEADERSHIP BOARD</span>
         </button>
       </div>
 
@@ -206,11 +241,11 @@
           <!-- Mobile Header Brand Logo -->
           <div class="dash-top-brand">
             <a href="/dashboard.html">
-              <img src="/images/site-logo.png" alt="Infinite Trading" class="top-brand-logo" />
+              <img src="/images/site-logo-vti.png?v=20261211clear" alt="Visionary Trading Investments" class="top-brand-logo" />
             </a>
           </div>
           <!-- Live Breadcrumb Tag (Desktop) -->
-          <span class="dash-top-tag">INFINITE TRADING DESK</span>
+          <span class="dash-top-tag">VISIONARY TRADING INVESTMENTS</span>
         </div>
         <div class="dash-top-right">
           <button class="btn-theme-toggle" type="button" data-theme-toggle aria-label="Toggle Light/Dark Theme"
@@ -283,15 +318,13 @@
                 </div>
                 <h2 class="activation-pending-title">Awaiting Placement &amp; Activation by Upline</h2>
                 <p class="activation-pending-lead">
-                  Welcome to Infinite Trading — your registration is complete. Under system rules,
-                  <strong>only your direct sponsor or upline</strong> can place and activate your slot in the binary
-                  genealogy tree.
+                  Welcome to Visionary Trading Investments — your registration is complete. Under system rules,
+                  <strong>only your direct sponsor or upline</strong> can activate your account.
                 </p>
                 <ol class="activation-pending-steps">
-                  <li><span>Contact your sponsor and confirm your slot placement.</span></li>
-                  <li><span>Sponsor activates you using a <strong>₱399 code</strong> from their genealogy tree.</span>
-                  </li>
-                  <li><span>After activation, binary pairing and Trade-In unlock automatically.</span></li>
+                  <li><span>Contact your sponsor and confirm your account.</span></li>
+                  <li><span>Your sponsor activates your account.</span></li>
+                  <li><span>After activation, Trade-In unlocks automatically.</span></li>
                 </ol>
               </div>
             </div>
@@ -376,9 +409,9 @@
           <div
             style="margin-top:12px;background:var(--bg2);color:var(--text);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;border:1px solid var(--line);">
             <span>Progress: <span id="countdownProgress" style="color:var(--jade);">0%</span></span>
-            <div style="flex:1;height:12px;border-radius:8px;background:rgba(46,213,158,0.1);overflow:hidden;">
+            <div style="flex:1;height:12px;border-radius:8px;background:rgba(245,196,81,0.1);overflow:hidden;">
               <div id="countdownFill"
-                style="height:100%;width:0%;border-radius:8px;background:linear-gradient(90deg,var(--jade),#0f7a45);transition:width .8s ease;">
+                style="height:100%;width:0%;border-radius:8px;background:linear-gradient(90deg,var(--jade),#b45309);transition:width .8s ease;">
               </div>
             </div>
           </div>
@@ -444,11 +477,11 @@
 
         <!-- Newly Activated Account: Claim ₱100 Cashback Notice -->
         <div id="welcomeClaim100Box" class="panel card"
-          style="display:none; margin-bottom: 20px; border: 2px solid #2ed59e; background: linear-gradient(135deg, rgba(46,213,158,0.14) 0%, rgba(15,122,69,0.18) 100%); border-radius:16px; padding:20px; box-shadow: 0 10px 30px rgba(46,213,158,0.15);">
+          style="display:none; margin-bottom: 20px; border: 2px solid #f5c451; background: linear-gradient(135deg, rgba(245,196,81,0.14) 0%, rgba(180,83,9,0.18) 100%); border-radius:16px; padding:20px; box-shadow: 0 10px 30px rgba(245,196,81,0.15);">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
             <div style="display:flex; gap:14px; align-items:center; max-width:700px;">
               <div
-                style="width:50px;height:50px;border-radius:14px;background:rgba(46,213,158,0.22);display:grid;place-items:center;flex-shrink:0;">
+                style="width:50px;height:50px;border-radius:14px;background:rgba(245,196,81,0.22);display:grid;place-items:center;flex-shrink:0;">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" style="color:var(--jade);">
                   <polyline points="20 12 20 22 4 22 4 12" />
@@ -481,7 +514,7 @@
             </div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <button type="button" id="btnOverviewClaim100" class="btn btn-mint"
-                style="font-size:13.5px;font-weight:800;padding:11px 22px;border-radius:10px;box-shadow:0 4px 16px rgba(46,213,158,0.4);white-space:nowrap;">
+                style="font-size:13.5px;font-weight:800;padding:11px 22px;border-radius:10px;box-shadow:0 4px 16px rgba(245,196,81,0.4);white-space:nowrap;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" style="vertical-align:text-bottom;margin-right:4px;">
                   <polyline points="20 12 20 22 4 22 4 12" />
@@ -531,19 +564,19 @@
               <div class="m-hero-content">
                 <span class="m-label">TOTAL BALANCE</span>
                 <p class="m-hero-val" id="mTotal">₱0.00</p>
-                <span class="m-sub">Combined 3 wallets</span>
+                <span class="m-sub">Available balance</span>
               </div>
             </div>
             <div class="m-hero-right">
               <svg class="sparkline-svg" viewBox="0 0 130 40" fill="none">
-                <path d="M0 32 Q 28 34, 52 20 T 90 15 T 130 5" stroke="#2ed59e" stroke-width="2.5"
+                <path d="M0 32 Q 28 34, 52 20 T 90 15 T 130 5" stroke="#f5c451" stroke-width="2.5"
                   stroke-linecap="round" fill="none" />
                 <path d="M0 32 Q 28 34, 52 20 T 90 15 T 130 5 L 130 40 L 0 40 Z" fill="url(#heroSparkGrad)"
                   opacity="0.16" />
                 <defs>
                   <linearGradient id="heroSparkGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#2ed59e" stop-opacity="0.8" />
-                    <stop offset="100%" stop-color="#2ed59e" stop-opacity="0" />
+                    <stop offset="0%" stop-color="#f5c451" stop-opacity="0.8" />
+                    <stop offset="100%" stop-color="#f5c451" stop-opacity="0" />
                   </linearGradient>
                 </defs>
               </svg>
@@ -551,7 +584,7 @@
           </div>
 
           <!-- 2. DIRECT EARNINGS -->
-          <div class="m-card-std m-card-binary">
+          <div class="m-card-std m-card-binary feature-removed">
             <div class="m-card-top">
               <span class="m-label">DIRECT EARNINGS</span>
               <span class="m-badge-icon" style="color:var(--jade);">
@@ -572,7 +605,7 @@
           </div>
 
           <!-- 3. PPT (PAIRS TODAY) WITH CIRCULAR PROGRESS DIAL -->
-          <div class="m-card-std m-card-ppt">
+          <div class="m-card-std m-card-ppt feature-removed">
             <div class="m-card-split-content">
               <div class="m-card-top">
                 <span class="m-label">PPT (PAIRS TODAY)</span>
@@ -598,7 +631,7 @@
              ========================================================= -->
         <div class="metrics-row-2">
           <!-- 4. IN-PPT (INDIRECT) -->
-          <div class="m-card-std m-card-inppt">
+          <div class="m-card-std m-card-inppt feature-removed">
             <div class="m-card-top">
               <span class="m-label">IN-PPT (INDIRECT)</span>
               <span class="m-pill-badge badge-purple">PPT</span>
@@ -622,7 +655,7 @@
           <!-- 5. TRADE-IN DEPOSIT -->
           <div class="m-card-std m-card-trade-dep">
             <div class="m-card-top">
-              <span class="m-label">TRADE-IN DEPOSIT</span>
+              <span class="m-label">4DTF PLAN</span>
               <span class="m-badge-icon" style="color:var(--gold);">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round">
@@ -635,7 +668,7 @@
             </div>
             <div class="m-card-center">
               <p class="m-val" id="mTradeDeposit">₱0.00</p>
-              <span class="m-sub" id="mTradeDepositSub">0 active packages</span>
+              <span class="m-sub" id="mTradeDepositSub">0 active plans</span>
             </div>
             <div class="m-card-bottom-line line-gold"></div>
           </div>
@@ -643,7 +676,7 @@
           <!-- 6. TRADE-IN PROFIT -->
           <div class="m-card-std m-card-trade-profit">
             <div class="m-card-top">
-              <span class="m-label">TRADE-IN PROFIT</span>
+              <span class="m-label">WAVE BALANCE</span>
               <span class="m-badge-icon" style="color:var(--mint);">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round">
@@ -655,10 +688,10 @@
             <div class="m-card-center-spark">
               <div>
                 <p class="m-val" id="mTradeProfit">₱0.00</p>
-                <span class="m-sub">120% Cycle Yield Balance</span>
+                <span class="m-sub">4DTF wave balance</span>
               </div>
               <svg class="sparkline-mini-svg" viewBox="0 0 54 20" fill="none">
-                <path d="M0 15 Q 15 17, 28 9 T 54 3" stroke="#22c55e" stroke-width="2" stroke-linecap="round"
+                <path d="M0 15 Q 15 17, 28 9 T 54 3" stroke="#f5c451" stroke-width="2" stroke-linecap="round"
                   fill="none" />
               </svg>
             </div>
@@ -667,7 +700,7 @@
           <!-- 7. TRADE-IN REF -->
           <div class="m-card-std m-card-trade-ref">
             <div class="m-card-top">
-              <span class="m-label">TRADE-IN REF</span>
+              <span class="m-label">REFERRAL</span>
               <span class="m-badge-icon" style="color:#eab308;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round">
@@ -711,7 +744,7 @@
           <div class="chart-top-bar">
             <div class="chart-title-group">
               <span class="pulse-dot" style="background:#22c55e;margin:0;"></span>
-              <span class="chart-title-text">Infinite Trading</span>
+              <span class="chart-title-text">Visionary Trading Investments</span>
             </div>
             <div class="chart-status-badge">
               <span class="pill open chart-live-pill">● Live Market Feed</span>
@@ -719,7 +752,7 @@
           </div>
           <div class="tvchart-shell">
             <div class="tvchart-symbol-brand" aria-hidden="true">
-              <span class="tvchart-brand-name">Infinite Trading</span>
+              <span class="tvchart-brand-name">Visionary Trading Investments</span>
               <span class="tvchart-brand-meta">1h · Live</span>
             </div>
             <div id="tvchart" style="height:460px;"></div>
@@ -733,9 +766,9 @@
           <div class="dash-footer-content">
             <div class="dash-footer-left">
               <a href="/dashboard.html" class="dash-footer-brand">
-                <img src="/images/site-logo.png" alt="Infinite Trading" class="dash-footer-logo" />
+                <img src="/images/site-logo-vti.png?v=20261211clear" alt="Visionary Trading Investments" class="dash-footer-logo" />
               </a>
-              <span class="dash-footer-copy">© 2026 <strong>Infinite Trading</strong>. All rights reserved.</span>
+              <span class="dash-footer-copy">© 2026 <strong>Visionary Trading Investments</strong>. All rights reserved.</span>
             </div>
             <div class="dash-footer-links">
               <button type="button" id="btnFooterTerms">Terms of Service</button>
@@ -971,7 +1004,7 @@
 
         <!-- Visual Target Slot Banner -->
         <div id="encodeTargetSlotBanner"
-          style="margin-bottom:14px;padding:12px 16px;background:rgba(46,213,158,0.12);border:1.5px solid var(--jade);border-radius:12px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+          style="margin-bottom:14px;padding:12px 16px;background:rgba(245,196,81,0.12);border:1.5px solid var(--jade);border-radius:12px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 12px rgba(0,0,0,0.2);">
           <div>
             <span class="tiny muted" style="font-weight:700;display:block;letter-spacing:0.04em;">SELECTED TREE
               PLACEMENT:</span>
@@ -1170,7 +1203,7 @@
               <span class="tiny muted" style="font-weight:700;letter-spacing:0.04em;font-size:11px;">TOTAL
                 PAYABLE</span>
               <input id="codePurchaseAmount" class="in" type="text" value="₱399.00" readonly
-                style="font-size:15px;font-weight:800;color:var(--jade);background:rgba(46,213,158,0.08);border-color:rgba(46,213,158,0.25);" />
+                style="font-size:15px;font-weight:800;color:var(--jade);background:rgba(245,196,81,0.08);border-color:rgba(245,196,81,0.25);" />
             </label>
           </div>
 
@@ -1247,7 +1280,7 @@
       <header class="plan-modal-head">
         <div>
           <p class="kicker">Trade-In Program</p>
-          <h2>Open a Trade-In Cycle</h2>
+          <h2>Open a 4DTF Plan</h2>
         </div>
         <button class="plan-close" type="button" data-close-modal>×</button>
       </header>
@@ -1289,15 +1322,18 @@
         <div id="tradeinSlotsFullNotice" class="tradein-blocked-notice"
           style="display:none;margin-bottom:14px;background:rgba(239,68,68,0.14);border:1.5px solid rgba(239,68,68,0.35);color:#f87171;">
           <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5 5 14 14"/></svg></span> <strong>All Trade-In Slots Occupied:</strong> You have reached the capacity of active packages. You must
-          complete an existing 4-cycle package before opening a new slot for deposit.
+          finish an existing 4DTF plan before opening a new one.
         </div>
 
         <div class="panel card"
           style="background:var(--card-bg);padding:16px;margin-bottom:16px;border:1px solid var(--line);">
-          <h3 style="margin:0 0 6px;font-size:16px;color:var(--jade);">120% Total Return in 12 Days</h3>
+          <h3 style="margin:0 0 6px;font-size:16px;color:var(--jade);">4DTF Plan · Daily Wave × 4 Days</h3>
           <p style="font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.5;">
-            Earn 30% yield every 3 days across 4 payout cycles (₱300 payout every 3 days for a ₱1,000 package).
+            Each entry pays a daily wave for 4 days. After wave 3, reinvest the same entry to unlock wave 4.
+            Referral on a new entry: Level 1 is 10%, Levels 2–4 are 1% each. Reinvest pays no referral.
+            Every 8th approved reinvest returns that entry.
           </p>
+          <p id="reinvestProgressNote" style="font-size:13px;color:var(--gold);margin:0 0 12px;line-height:1.5;font-weight:700;"></p>
 
           <!-- Dynamic Official Mode of Payment (MOP) Treasury Card -->
           <div id="officialMopBox"
@@ -1344,7 +1380,7 @@
                     style="font-size:10px;text-transform:uppercase;font-weight:700;letter-spacing:0.04em;display:block;">Account
                     Name:</span>
                   <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
-                    <strong id="mopActiveAccountName" style="font-size:14px;color:var(--text);">Infinite Trading
+                    <strong id="mopActiveAccountName" style="font-size:14px;color:var(--text);">Visionary Trading Investments
                       Treasury</strong>
                     <button type="button" id="btnCopyMopName" class="btn btn-ghost btn-sm"
                       style="padding:2px 8px;font-size:10.5px;"><span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg></span> Copy</button>
@@ -1377,11 +1413,18 @@
           <fieldset style="border:none;padding:0;margin:0" id="tradeinFieldset">
             <form id="tradeinDepositForm" style="margin-top:0;">
               <div style="margin-bottom:12px;">
-                <label class="tiny muted" style="display:block;font-weight:700;margin-bottom:4px;">CAPITAL AMOUNT (MIN
-                  ₱1,000) *</label>
-                <input class="in" name="capital" id="tradeCapitalInput" type="number" min="1000" step="100" value="1000"
-                  placeholder="Capital (min ₱1,000)" style="font-size:15px;font-weight:700;width:100%;" required />
-                <div
+                <label class="tiny muted" style="display:block;font-weight:700;margin-bottom:4px;">4DTF ENTRY *</label>
+                <select class="in" name="capital" id="tradeCapitalInput" required
+                  style="font-size:15px;font-weight:700;width:100%;">
+                  <option value="125">₱125 · daily wave ₱37.50 × 4 days</option>
+                  <option value="250">₱250 · daily wave ₱75 × 4 days</option>
+                  <option value="500">₱500 · daily wave ₱150 × 4 days</option>
+                  <option value="1000" selected>₱1,000 · daily wave ₱300 × 4 days</option>
+                  <option value="5000">₱5,000 · daily wave ₱1,500 × 4 days</option>
+                  <option value="10000">₱10,000 · daily wave ₱3,000 × 4 days</option>
+                  <option value="20000">₱20,000 · daily wave ₱6,000 × 4 days</option>
+                </select>
+                <div id="tradeinCalcPreview"
                   style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px;">
                   <span>Total Return: <strong id="tradeinReturnPreview"
                       style="color:var(--jade);">₱1,200.00</strong></span>
@@ -1513,7 +1556,7 @@
 
           <!-- 2. Edit / Bind Form (Collapsible) -->
           <form id="payoutAccountForm"
-            style="display:none;margin-top:14px;padding-top:14px;border-top:1px dashed rgba(15,122,69,0.2);">
+            style="display:none;margin-top:14px;padding-top:14px;border-top:1px dashed rgba(180,83,9,0.2);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
               <p class="tiny"
                 style="font-weight:700;color:var(--jade);margin:0;text-transform:uppercase;letter-spacing:0.04em;">
@@ -1604,7 +1647,7 @@
             </div>
           <div class="wd-cards-grid" id="wdCardsTrack">
             <!-- Wallet 1: Binary Referral -->
-            <article class="wd-card theme-binary">
+            <article class="wd-card theme-binary" hidden>
               <div class="wd-card-head">
                 <div class="wd-card-title-group">
                   <span class="wd-icon-pill icon-binary"><span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 0"/><path d="m14 4 3 3-3 3"/><path d="M17 17H7"/><path d="m10 14-3 3 3 3"/></svg></span></span>
@@ -1654,7 +1697,7 @@
                   </span>
                   <div>
                     <span class="wd-card-label">Trade-In Referral</span>
-                    <span class="wd-card-sub">5% Direct Sponsor</span>
+                    <span class="wd-card-sub">L1 10% · L2–L4 1%</span>
                   </div>
                 </div>
                 <span class="wd-badge badge-ref">Trade-In</span>
@@ -1698,7 +1741,7 @@
                   </span>
                   <div>
                     <span class="wd-card-label">Trade-In Cycle</span>
-                    <span class="wd-card-sub">10-Day Profit Yield</span>
+                    <span class="wd-card-sub">4DTF daily wave</span>
                   </div>
                 </div>
                 <span class="wd-badge badge-cycle">Cycle</span>
@@ -1779,7 +1822,7 @@
             </article>
 
             <!-- Wallet 5: Profit Sharing Dividend -->
-            <article class="wd-card theme-binary" style="border-color:rgba(46,213,158,0.35);">
+            <article class="wd-card theme-binary" hidden style="border-color:rgba(245,196,81,0.35);">
               <div class="wd-card-head">
                 <div class="wd-card-title-group">
                   <span class="wd-icon-pill icon-binary">
@@ -1848,7 +1891,7 @@
 
         <!-- Privilege Notice Banner -->
         <div
-          style="background:linear-gradient(135deg,rgba(46,213,158,0.14) 0%,rgba(15,122,69,0.18) 100%);border:1.5px solid rgba(46,213,158,0.35);border-radius:12px;padding:8px 10px;margin-bottom:12px;display:flex;align-items:flex-start;gap:8px;">
+          style="background:linear-gradient(135deg,rgba(245,196,81,0.14) 0%,rgba(180,83,9,0.18) 100%);border:1.5px solid rgba(245,196,81,0.35);border-radius:12px;padding:8px 10px;margin-bottom:12px;display:flex;align-items:flex-start;gap:8px;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" style="color:var(--jade);flex-shrink:0;">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
@@ -2000,7 +2043,7 @@
           </div>
 
           <button type="submit" class="btn btn-mint" id="btnSubmitClaim100Cashback"
-            style="width:100%;font-size:15px;font-weight:800;padding:13px;border-radius:10px;box-shadow:0 4px 16px rgba(46,213,158,0.35);">
+            style="width:100%;font-size:15px;font-weight:800;padding:13px;border-radius:10px;box-shadow:0 4px 16px rgba(245,196,81,0.35);">
             Claim 100 Cashback <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
           </button>
         </form>
@@ -2034,7 +2077,7 @@
             <div class="sum-val" id="sumIndirectEarnings">₱0.00</div>
             <div class="sum-lbl">Indirect Referral</div>
           </div>
-          <div class="earning-sum-card">
+          <div class="earning-sum-card feature-removed">
             <div class="sum-val" id="sumMatchingEarnings">₱0.00</div>
             <div class="sum-lbl">Matching Pairs</div>
           </div>
@@ -2166,7 +2209,7 @@
               required style="width:100%;font-size:13.5px;" />
           </div>
           <button type="submit" class="btn btn-mint" id="btnSubmitUserPwd"
-            style="width:100%;font-weight:800;padding:12px;font-size:13.5px;box-shadow:0 4px 16px rgba(46,213,158,0.3);">
+            style="width:100%;font-weight:800;padding:12px;font-size:13.5px;box-shadow:0 4px 16px rgba(245,196,81,0.3);">
             Update Password <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
           </button>
         </form>
@@ -2195,7 +2238,7 @@
       <div class="plan-modal-body">
         <!-- Overview Banner -->
         <div class="metrics-row-1" style="margin-bottom:16px;">
-          <div class="metric-card" style="border-color:rgba(46,213,158,0.35);">
+          <div class="metric-card" style="border-color:rgba(245,196,81,0.35);">
             <span class="m-label">COMMUNITY PROFIT SHARING POOL</span>
             <p class="m-val" id="psUserCommunityPool" style="color:var(--jade);font-size:26px;">₱0.00</p>
             <span class="m-sub">Distributable pool across qualified shares</span>
@@ -2395,7 +2438,6 @@
     </div>
   </div>
 
-  <script src="https://s3.tradingview.com/tv.js"></script>
   <script>
     if (location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
       location.replace(location.href.replace('http:', 'https:'));
@@ -2545,10 +2587,48 @@
       }
     });
 
-    // Open Profit Sharing Modal
-    document.getElementById('btnOpenProfitSharing')?.addEventListener('click', () => {
-      openModal('modalProfitSharing');
-      loadUserProfitSharing();
+    document.getElementById('btnOpenInvite')?.addEventListener('click', () => {
+      openModal('modalInvite');
+    });
+    document.getElementById('btnOpenLeaderboard')?.addEventListener('click', () => {
+      openModal('modalLeaderboard');
+      loadLeaderboard();
+    });
+
+    async function loadLeaderboard() {
+      const body = document.getElementById('leaderboardList');
+      if (!body) return;
+      body.innerHTML = '<p class="tiny muted" style="padding:12px;">Loading top earners...</p>';
+      try {
+        const res = await fetch('/api/leaderboard', { headers });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Could not load the leadership board.');
+        const leaders = data.leaders || [];
+        if (!leaders.length) {
+          body.innerHTML = '<p class="tiny muted" style="padding:12px;">No earners yet.</p>';
+          return;
+        }
+        body.innerHTML = '<table class="table"><thead><tr><th>Rank</th><th>Member</th><th>Total Income</th></tr></thead><tbody>' +
+          leaders.map((row) => '<tr><td><strong>#' + row.rank + '</strong></td><td>' + esc(row.username) + '</td><td style="font-weight:800;color:var(--jade);">' + peso(row.total_income) + '</td></tr>').join('') +
+          '</tbody></table>';
+      } catch (err) {
+        body.innerHTML = '<p class="tiny" style="padding:12px;color:#ef4444;">' + esc(err.message) + '</p>';
+      }
+    }
+
+    document.addEventListener('click', async (event) => {
+      const copyBtn = event.target && event.target.closest ? event.target.closest('#copyInviteRef') : null;
+      if (!copyBtn) return;
+      const input = document.getElementById('inviteRefLink');
+      const value = input ? input.value : '';
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        toast('Referral link copied. Send it to invite friends.', true);
+      } catch (err) {
+        if (input) input.select();
+        toast('Copy the referral link from the box.');
+      }
     });
 
     // Cashout CTA from inside Profit Sharing modal
@@ -2601,7 +2681,8 @@
         const mapping = {
           'modalGenealogy': 'bnavMatrix',
           'modalTradein': 'bnavTradein',
-          'modalCodePurchase': 'bnavBuyCode',
+          'modalLeaderboard': 'bnavLeaders',
+          'modalInvite': 'bnavMatrix',
           'modalWithdrawal': 'bnavCashout'
         };
         const targetNavId = mapping[id];
@@ -2625,24 +2706,24 @@
       });
     }
 
-    document.querySelectorAll('[data-close-modal]').forEach(el => {
-      el.addEventListener('click', () => {
-        document.querySelectorAll('.plan-modal').forEach(m => m.hidden = true);
-        document.body.classList.remove('modal-open');
-        document.querySelectorAll('.mobile-bottom-nav .bnav-item, .mobile-bottom-nav .bnav-center-action').forEach(btn => {
-          btn.classList.toggle('active', btn.id === 'bnavHome');
-        });
+    function closeOpenModals() {
+      document.querySelectorAll('.plan-modal').forEach(m => {
+        m.hidden = true;
+        m.classList.remove('closing');
       });
+      document.body.classList.remove('modal-open');
+      document.querySelectorAll('.mobile-bottom-nav .bnav-item, .mobile-bottom-nav .bnav-center-action').forEach(btn => {
+        btn.classList.toggle('active', btn.id === 'bnavHome');
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-close-modal]')) return;
+      closeOpenModals();
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.plan-modal').forEach(m => m.hidden = true);
-        document.body.classList.remove('modal-open');
-        document.querySelectorAll('.mobile-bottom-nav .bnav-item, .mobile-bottom-nav .bnav-center-action').forEach(btn => {
-          btn.classList.toggle('active', btn.id === 'bnavHome');
-        });
-      }
+      if (e.key === 'Escape') closeOpenModals();
     });
 
     function switchMobileBottomTab(tabId) {
@@ -2662,16 +2743,12 @@
       if (tabId === 'bnavHome') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else if (tabId === 'bnavMatrix') {
-        openModal('modalGenealogy');
-        if (typeof fetchAndRenderTree === 'function') fetchAndRenderTree(currentTreeUserId);
+        openModal('modalInvite');
       } else if (tabId === 'bnavTradein') {
         openModal('modalTradein');
-      } else if (tabId === 'bnavBuyCode' || tabId === 'bnavLoad') {
-        if (typeof openCodePurchaseModal === 'function') {
-          openCodePurchaseModal();
-        } else {
-          openModal('modalCodePurchase');
-        }
+      } else if (tabId === 'bnavLeaders' || tabId === 'bnavBuyCode' || tabId === 'bnavLoad') {
+        openModal('modalLeaderboard');
+        if (typeof loadLeaderboard === 'function') loadLeaderboard();
       } else if (tabId === 'bnavCashout') {
         openModal('modalWithdrawal');
       }
@@ -2999,7 +3076,7 @@
         title.textContent = 'Terms of Service';
         body.innerHTML = `
           <h4 style="margin:0 0 8px;color:var(--jade);font-size:15px;">1. Participation &amp; Account Verification</h4>
-          <p style="margin:0 0 14px;">All members participate in the Infinite Trading network desk by registering a valid mobile identifier and activating their slot with an authentic ₱399 activation code. Each account operates under standard binary matching guidelines.</p>
+          <p style="margin:0 0 14px;">All members participate in the Visionary Trading Investments network desk by registering a valid mobile identifier and activating their slot with an authentic ₱399 activation code. Each account operates under standard binary matching guidelines.</p>
           <h4 style="margin:0 0 8px;color:var(--jade);font-size:15px;">2. Earning Caps &amp; Renewals</h4>
           <p style="margin:0 0 14px;">Binary matching earnings are capped at ₱6,000 per cycle. Upon reaching the maximum binary matching cap, an account requires renewal with a ₱399 code to continue participating in paired payouts (Direct and Indirect referral commissions remain unrestricted).</p>
           <h4 style="margin:0 0 8px;color:var(--jade);font-size:15px;">3. Weekly Cashout Schedule</h4>
@@ -3010,7 +3087,7 @@
         title.textContent = 'Privacy Policy';
         body.innerHTML = `
           <h4 style="margin:0 0 8px;color:var(--jade);font-size:15px;">1. Encrypted Credentials</h4>
-          <p style="margin:0 0 14px;">User passwords and authentication tokens are salted and hashed using industry-standard bcrypt algorithms. Infinite Trading never stores plain-text passwords.</p>
+          <p style="margin:0 0 14px;">User passwords and authentication tokens are salted and hashed using industry-standard bcrypt algorithms. Visionary Trading Investments never stores plain-text passwords.</p>
           <h4 style="margin:0 0 8px;color:var(--jade);font-size:15px;">2. Account Data Usage</h4>
           <p style="margin:0 0 14px;">Your mobile number is solely utilized for tree structure placement, downline tracking, and cashout authorization. We do not sell or distribute member data to third parties.</p>
           <h4 style="margin:0 0 8px;color:var(--jade);font-size:15px;">3. Session Security</h4>
@@ -3023,7 +3100,7 @@
           <h4 style="margin:0 0 8px;color:var(--gold);font-size:15px;">1. Market Volatility &amp; Trading Risk</h4>
           <p style="margin:0 0 14px;">Digital currency trading and financial market operations involve risk of capital fluctuation. Past algorithmic performance does not guarantee future results.</p>
           <h4 style="margin:0 0 8px;color:var(--gold);font-size:15px;">2. Program Participation</h4>
-          <p style="margin:0 0 14px;">Trade-In packages run on a 12-day schedule with 4 disbursements every 3 days. Members are advised to allocate capital prudently within their risk tolerance.</p>
+          <p style="margin:0 0 14px;">4DTF plans pay a daily wave for 4 days. After wave 3, the same entry must be reinvested before wave 4 can be claimed. A reinvest pays no referral. Every 8th approved reinvest returns that capital.</p>
           <h4 style="margin:0 0 8px;color:var(--gold);font-size:15px;">3. Responsible Networking</h4>
           <p style="margin:0;">Sponsors and direct referrers are expected to accurately convey platform rules, fees, and binary cap requirements without misrepresenting potential returns.</p>
         `;
@@ -3063,7 +3140,7 @@
 
       container.innerHTML = `
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px;color:var(--muted);gap:12px;">
-          <div class="spinner" style="width:30px;height:30px;border:3px solid rgba(15,122,69,0.2);border-top-color:var(--jade);border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+          <div class="spinner" style="width:30px;height:30px;border:3px solid rgba(180,83,9,0.2);border-top-color:var(--jade);border-radius:50%;animation:spin 0.8s linear infinite;"></div>
           <span style="font-size:12px;font-weight:600;color:var(--jade);">Loading Genealogy Network...</span>
         </div>
       `;
@@ -3193,7 +3270,7 @@
             <div class="tree-grandchild-branch">
               <div class="tree-grandchild-connector"></div>
               <div class="tree-grandchild-node empty-slot clickable-encode-slot" data-slot-parent="${esc(parentMob)}" data-slot-parent-id="${parentId}" data-slot-pos="${pos}" title="Click to encode member into this slot">
-                <span class="pill" style="font-size:8px;padding:1px 5px;margin-bottom:2px;background:rgba(46,213,158,0.14);border:1px solid rgba(46,213,158,0.3);color:var(--jade);">${pos === 'L' ? 'LEFT ◀' : 'RIGHT ▶'}</span>
+                <span class="pill" style="font-size:8px;padding:1px 5px;margin-bottom:2px;background:rgba(245,196,81,0.14);border:1px solid rgba(245,196,81,0.3);color:var(--jade);">${pos === 'L' ? 'LEFT ◀' : 'RIGHT ▶'}</span>
                 <span style="font-size:11px;font-weight:700;color:var(--jade);margin-top:2px;">+ Encode Slot</span>
               </div>
             </div>
@@ -3231,7 +3308,7 @@
             <div class="tree-subbranch">
               <div class="tree-branch-top-connector"></div>
               <div class="tree-node empty-slot clickable-encode-slot" data-slot-parent="${esc(parentMob)}" data-slot-parent-id="${parentId}" data-slot-pos="${posKey}" title="Click to encode member into ${posLabel} slot">
-                <span class="pill" style="font-size:9px;margin-bottom:4px;background:rgba(46,213,158,0.14);border:1px solid rgba(46,213,158,0.3);color:var(--jade);">${posLabel}</span>
+                <span class="pill" style="font-size:9px;margin-bottom:4px;background:rgba(245,196,81,0.14);border:1px solid rgba(245,196,81,0.3);color:var(--jade);">${posLabel}</span>
                 <p style="margin:2px 0 0;font-size:13px;font-weight:700;color:var(--jade);">+ Encode Slot</p>
               </div>
             </div>
@@ -3490,6 +3567,8 @@
       // Always populate and enable referral link
       const refUrl = location.origin + '/register.html?sponsor=' + encodeURIComponent(u.mobile_number || '');
       if (refInput) refInput.value = refUrl;
+      const inviteInput = document.getElementById('inviteRefLink');
+      if (inviteInput) inviteInput.value = refUrl;
       if (copyRefBtn) copyRefBtn.disabled = false;
       const refCardEl = document.getElementById('refCard');
       if (refCardEl) {
@@ -3572,7 +3651,7 @@
       document.getElementById('mInPPTSub').textContent = (m.in_ppt_count !== undefined ? m.in_ppt_count : 0) + ' downlines (₱5 ea)';
       document.getElementById('mTotal').textContent = peso(m.total_balance);
       document.getElementById('mTradeDeposit').textContent = peso(m.tradein_deposit);
-      document.getElementById('mTradeDepositSub').textContent = d.packages.filter(p => p.cycle_status === 'active').length + ' active packages';
+      document.getElementById('mTradeDepositSub').textContent = d.packages.filter(p => p.cycle_status === 'active').length + ' active plans';
       document.getElementById('mTradeProfit').textContent = peso(m.tradein_profit || u.tradein_cycle_balance);
       document.getElementById('mTradeRef').textContent = peso(m.tradein_ref || u.tradein_ref_balance);
 
@@ -3824,7 +3903,7 @@
             const isRolloverSlot = Boolean(pkg.is_rollover || pkg.rolled_from_package_id);
             const badgeText = isRolloverSlot
               ? (isPending ? '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/></svg></span> ROLLOVER PENDING' : '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/></svg></span> ROLLOVER')
-              : isClaimable ? '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M5 12v8h14v-8"/><path d="M12 8c-2-3-5-3-5 0s5 0 5 0 5 0 5 0-3-3-5 0z"/></svg></span> CLAIM READY' : isPending ? '⏳ PENDING' : `CYCLE ${(pkg.payouts_completed || 0) + 1}/4`;
+              : isClaimable ? '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M5 12v8h14v-8"/><path d="M12 8c-2-3-5-3-5 0s5 0 5 0 5 0 5 0-3-3-5 0z"/></svg></span> CLAIM READY' : isPending ? '⏳ PENDING' : `WAVE ${(pkg.payouts_completed || 0) + 1}/4`;
 
             slotsHtml += `
               <div class="${cardClass}">
@@ -3844,6 +3923,12 @@
           }
         }
         elGrid.innerHTML = slotsHtml;
+      }
+
+      const reinvestNote = document.getElementById('reinvestProgressNote');
+      if (reinvestNote && d.reinvest_progress) {
+        const rp = d.reinvest_progress;
+        reinvestNote.textContent = `Approved reinvests: ${rp.approved}. Next capital-back bonus in ${rp.until_capital_back} reinvest${rp.until_capital_back === 1 ? '' : 's'}.`;
       }
 
       // Render Packages List with Milestone Stepper & 3-Day Paused Claim Actions
@@ -3879,7 +3964,7 @@
           const statusLabel = isPending
             ? (isRolloverPkg ? '⏳ Rollover Pending Approval' : '⏳ Pending Verification')
             : isActive
-              ? (ci.can_claim ? '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M5 12v8h14v-8"/><path d="M12 8c-2-3-5-3-5 0s5 0 5 0 5 0 5 0-3-3-5 0z"/></svg></span> Payout Ready to Claim' : `Active · Cycle ${(p.payouts_completed || 0) + 1}/4`)
+              ? (ci.can_claim ? '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M5 12v8h14v-8"/><path d="M12 8c-2-3-5-3-5 0s5 0 5 0 5 0 5 0-3-3-5 0z"/></svg></span> Wave ready to claim' : `Active · Wave ${(p.payouts_completed || 0) + 1}/4`)
               : isCompleted ? '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11L4 12"/></svg></span> Completed' : '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span> Rejected';
 
           const receiptBtn = (p.receipt_image || p.receipt_url)
@@ -3904,7 +3989,7 @@
             return `
                     <div class="${nodeCls}">
                       <div class="milestone-dot">${dotSymbol}</div>
-                      <div class="milestone-lbl">Cycle ${idx}</div>
+                      <div class="milestone-lbl">Wave ${idx}</div>
                       <div class="milestone-sub">${lbl}</div>
                     </div>
                   `;
@@ -3919,30 +4004,32 @@
             const rolloverAmt = ci.rollover_capital || p.capital;
             if (ci.rollover_pending) {
               actionHtml = `
-                  <div style="margin-top:12px;padding-top:12px;border-top:1px dashed rgba(15,122,69,0.25);">
+                  <div style="margin-top:12px;padding-top:12px;border-top:1px dashed rgba(180,83,9,0.25);">
                     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
                       <span class="badge-tag tag-rollover"><span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/></svg></span> Rollover Submitted</span>
                       <span class="pill" style="font-weight:700;font-size:11px;background:rgba(245,166,35,0.16);color:#fbbf24;">Waiting for admin approval</span>
                     </div>
                     <div class="tradein-paused-alert">
-                      <span>⏸ Cycle 4 claim stays locked until admin approves your <strong>Rollover</strong> of <strong>${peso(rolloverAmt)}</strong> in Trade-In.</span>
+                      <span>⏸ Wave 4 stays locked until admin approves your new 4DTF plan of <strong>${peso(rolloverAmt)}</strong>.</span>
                     </div>
                   </div>
                 `;
             } else if (needsRollover) {
               actionHtml = `
-                  <div style="margin-top:12px;padding-top:12px;border-top:1px dashed rgba(15,122,69,0.25);">
+                  <div style="margin-top:12px;padding-top:12px;border-top:1px dashed rgba(180,83,9,0.25);">
                     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
                       <span class="badge-tag tag-rollover"><span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/></svg></span> Rollover Required</span>
-                      <span class="pill" style="font-weight:700;font-size:11px;background:rgba(245,166,35,0.16);color:#fbbf24;">Cycle 4 claim locked</span>
+                      <span class="pill" style="font-weight:700;font-size:11px;background:rgba(245,166,35,0.16);color:#fbbf24;">Wave 4 claim locked</span>
                     </div>
                     <div class="tradein-paused-alert" style="margin-bottom:10px;">
-                      <span>⏸ Pay again to open a <strong>new entry</strong> of <strong>${peso(rolloverAmt)}</strong> in a <strong>new slot</strong>. Cycle 4 (${peso(ci.installment_amount || 0)}) unlocks after admin approval. When that new entry reaches Cycle 4, you roll over again.</span>
+                      <span>⏸ After wave 3, reinvest <strong>${peso(rolloverAmt)}</strong> to claim wave 4 (${peso(ci.installment_amount || 0)}). Same entry, new plan, no referral. It has its own 4 daily waves.</span>
                     </div>
                     ${slots.available === 0
                   ? `<div class="tradein-paused-alert" style="margin-bottom:10px;"><span><span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5 5 14 14"/></svg></span> All slots are full. Free a slot before submitting this rollover as a new entry.</span></div>`
                   : ''}
                     <div class="rollover-submit-box">
+                      <label class="tiny muted" style="display:block;font-weight:700;margin-bottom:4px;">REINVEST THE SAME ENTRY</label>
+                      <p class="in" style="margin:0 0 10px;font-weight:800;">${peso(rolloverAmt)} · new plan · no referral</p>
                       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
                         <div>
                           <label class="tiny muted" style="display:block;font-weight:700;margin-bottom:4px;">PAYMENT METHOD</label>
@@ -3975,39 +4062,39 @@
                         <button type="button" class="receipt-remove-btn rollover-receipt-remove" data-rollover-pkg="${p.id}"><span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span> Remove</button>
                       </div>
                       <button type="button" class="tradein-claim-btn-glowing tradein-rollover-btn" data-rollover-pkg="${p.id}" data-rollover-amt="${rolloverAmt}" ${slots.available === 0 ? 'disabled' : ''} style="width:100%;justify-content:center;margin-top:10px;${slots.available === 0 ? 'opacity:0.55;cursor:not-allowed;' : ''}">
-                        ${slots.available === 0 ? '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5 5 14 14"/></svg></span> No Open Slot for New Entry' : `<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/></svg></span> Submit Rollover (${peso(rolloverAmt)}) <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>`}
+                        ${slots.available === 0 ? '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5 5 14 14"/></svg></span> No Open Slot for New Plan' : `<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/></svg></span> Submit Reinvest <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>`}
                       </button>
                     </div>
                   </div>
                 `;
             } else if (ci.can_claim) {
               actionHtml = `
-                  <div style="margin-top:12px;padding-top:12px;border-top:1px dashed rgba(15,122,69,0.25);">
+                  <div style="margin-top:12px;padding-top:12px;border-top:1px dashed rgba(180,83,9,0.25);">
                     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
                       <button type="button" class="tradein-claim-btn-glowing tradein-claim-btn" data-claim-pkg="${p.id}" data-claim-amt="${ci.claimable_amount}" data-claim-count="${ci.claimable_payouts}">
-                        <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M5 12v8h14v-8"/><path d="M12 8c-2-3-5-3-5 0s5 0 5 0 5 0 5 0-3-3-5 0z"/></svg></span> Claim Cycle ${(p.payouts_completed || 0) + 1} Payout (${peso(ci.claimable_amount)}) <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                        <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M5 12v8h14v-8"/><path d="M12 8c-2-3-5-3-5 0s5 0 5 0 5 0 5 0-3-3-5 0z"/></svg></span> Claim Wave ${(p.payouts_completed || 0) + 1} (${peso(ci.claimable_amount)}) <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
                       </button>
-                      <span class="pill open" style="font-weight:700;font-size:11px;">Matured: 3 Days Complete <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11L4 12"/></svg></span></span>
+                      <span class="pill open" style="font-weight:700;font-size:11px;">Daily wave ready <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11L4 12"/></svg></span></span>
                     </div>
                     <div class="tradein-paused-alert">
                       ${(p.payouts_completed || 0) === 3
-                  ? `<span><span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m5.6 5.6 2.8 2.8"/><path d="m15.6 15.6 2.8 2.8"/><path d="m18.4 5.6-2.8 2.8"/><path d="m8.4 15.6-2.8 2.8"/></svg></span> <strong>Cycle 4 (Final Cycle):</strong> Rollover approved. Claim <strong>${peso(ci.claimable_amount)}</strong> now.</span>`
-                  : `<span>⏸ <strong>Action Required:</strong> Cycle ${(p.payouts_completed || 0) + 2 <= 4 ? (p.payouts_completed || 0) + 2 : ''} countdown is <strong>PAUSED</strong> until you claim. Claim now to receive <strong>${peso(ci.claimable_amount)}</strong> into your cashout wallet and start the next 3-day cycle!</span>`
+                  ? `<span><span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m5.6 5.6 2.8 2.8"/><path d="m15.6 15.6 2.8 2.8"/><path d="m18.4 5.6-2.8 2.8"/><path d="m8.4 15.6-2.8 2.8"/></svg></span> <strong>Wave 4:</strong> New plan approved. Claim <strong>${peso(ci.claimable_amount)}</strong> now.</span>`
+                  : `<span>⏸ <strong>Action Required:</strong> The next wave stays paused until you claim. Claim <strong>${peso(ci.claimable_amount)}</strong> to start the next daily wave.</span>`
                 }
                     </div>
                   </div>
                 `;
             } else if ((p.payouts_completed || 0) < 4) {
               actionHtml = `
-                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(15,122,69,0.2);">
-                    <span class="tradein-countdown-pill">⏳ Cycle ${(p.payouts_completed || 0) + 1} in progress · Next claim in ~${ci.next_payout_in_hours || 0}h (${ci.next_payout_date ? new Date(ci.next_payout_date).toLocaleDateString() : 'Scheduled'})</span>
-                    <span class="tiny muted">Progress: <strong>${Math.round(ci.progress_percent)}%</strong> (3 Days per Cycle)</span>
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(180,83,9,0.2);">
+                    <span class="tradein-countdown-pill">⏳ Wave ${(p.payouts_completed || 0) + 1} in progress · Next claim in ~${ci.next_payout_in_hours || 0}h (${ci.next_payout_date ? new Date(ci.next_payout_date).toLocaleDateString() : 'Scheduled'})</span>
+                    <span class="tiny muted">Progress: <strong>${Math.round(ci.progress_percent)}%</strong> (1 day per wave)</span>
                   </div>
                 `;
             } else {
               actionHtml = `
-                  <div style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(15,122,69,0.2);display:flex;align-items:center;justify-content:space-between;">
-                    <span class="pill open" style="font-size:10px;">All 4 Cycles Claimed <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11L4 12"/></svg></span></span>
+                  <div style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(180,83,9,0.2);display:flex;align-items:center;justify-content:space-between;">
+                    <span class="pill open" style="font-size:10px;">All 4 waves claimed <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11L4 12"/></svg></span></span>
                     <span class="tiny muted">Slot has been freed for a new package</span>
                   </div>
                 `;
@@ -4068,7 +4155,7 @@
               { label: 'Package ID', val: '#' + pkgId },
               { label: 'Claim Amount', val: peso(claimAmt), highlight: true },
               { label: 'Target Wallet', val: 'Trade-In Cycle Profit Wallet' },
-              { label: 'Next Action', val: 'Starts countdown for next 3-day cycle' }
+              { label: 'Next Action', val: 'Starts the next daily wave' }
             ],
             confirmText: 'Confirm & Claim <span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>',
             confirmClass: 'btn-mint',
@@ -4159,18 +4246,18 @@
           const methodEl = document.querySelector(`#packagesList .rollover-method[data-rollover-pkg="${pkgId}"]`);
           const refEl = document.querySelector(`#packagesList .rollover-ref[data-rollover-pkg="${pkgId}"]`);
           if (!receipt || !receipt.base64) {
-            toast('Upload a rollover receipt first.');
+            toast('Upload a reinvest receipt first.');
             return;
           }
 
           showConfirmPopup({
-            title: 'Submit Capital Rollover',
-            subtitle: 'This is a new paid Trade-In entry. It occupies a new slot. Cycle 4 claim unlocks only after admin approval.',
+            title: 'Reinvest the Same Entry',
+            subtitle: 'This starts a new plan of the same amount. No referral is paid. Wave 4 unlocks after admin approves it.',
             icon: '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/></svg></span>',
             details: [
-              { label: 'Type', val: '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/></svg></span> Rollover · New Entry' },
+              { label: 'Type', val: 'Reinvest · same entry, no referral' },
               { label: 'Source Package', val: '#' + pkgId },
-              { label: 'New Entry Capital', val: peso(rollAmt), highlight: true },
+              { label: 'New Plan Entry', val: peso(rollAmt), highlight: true },
               { label: 'Slot', val: 'Occupies a new Trade-In slot' },
               { label: 'Payment Method', val: methodEl ? methodEl.value : 'GCash' },
               { label: 'Ref Number', val: refEl && refEl.value.trim() ? refEl.value.trim() : '—' }
@@ -4185,6 +4272,7 @@
                   method: 'POST',
                   headers,
                   body: JSON.stringify({
+                    capital: rollAmt,
                     payment_method: methodEl ? methodEl.value : 'GCash',
                     ref_number: refEl ? refEl.value.trim() : '',
                     receipt_image: receipt.base64,
@@ -4195,7 +4283,7 @@
                   toast(data.error || 'Rollover failed.');
                   return;
                 }
-                toast(`<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/></svg></span> Rollover of ${peso(data.rolled_capital)} submitted. Cycle 4 claim unlocks after admin approval.`, true);
+                toast(`New 4DTF plan of ${peso(data.rolled_capital)} submitted. Wave 4 unlocks after admin approval.`, true);
                 load();
               } catch (err) {
                 toast(err.message || 'Rollover error.');
@@ -4265,7 +4353,7 @@
         pName.textContent = currentPayoutAccount.account_name || 'Bound Account';
         pNum.textContent = currentPayoutAccount.account_number || '';
         pBtnText.innerHTML = '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span> Edit Account';
-        pCard.style.borderColor = 'rgba(15, 122, 69, 0.35)';
+        pCard.style.borderColor = 'rgba(180, 83, 9, 0.35)';
 
         // Pre-select active tile and fill inputs
         selectPayoutTile(mName);
@@ -4283,8 +4371,9 @@
       }
 
       // Render Withdrawals List
-      document.getElementById('withdrawalsList').innerHTML = d.withdrawals.length
-        ? d.withdrawals.map(w => {
+      const visibleWithdrawals = (d.withdrawals || []).filter((w) => w.wallet_type !== 'binary_ref' && w.wallet_type !== 'profit_sharing');
+      document.getElementById('withdrawalsList').innerHTML = visibleWithdrawals.length
+        ? visibleWithdrawals.map(w => {
           const walletLabels = {
             binary_ref: 'Binary Ref',
             tradein_ref: 'Trade-In Ref',
@@ -4336,8 +4425,8 @@
       const openers = {
         'direct-referral': () => openModal('modalDirectRef'),
         'indirect-referral': () => openModal('modalIndirectRef'),
-        genealogy: () => openModal('modalGenealogy'),
-        'code-vault': () => openUserCodeVault('available'),
+        genealogy: () => openModal('modalInvite'),
+        'code-vault': () => openModal('modalInvite'),
         'trade-in': () => openModal('modalTradein'),
         withdrawal: () => openModal('modalWithdrawal'),
         earnings: () => {
@@ -4345,8 +4434,8 @@
           loadEarningsHistory('all');
         },
         'profit-sharing': () => {
-          openModal('modalProfitSharing');
-          loadUserProfitSharing();
+          openModal('modalLeaderboard');
+          loadLeaderboard();
         },
       };
       if (openers[view]) openers[view]();
@@ -4363,7 +4452,7 @@
         {
           id: 'mop_default_gcash',
           method: 'GCash',
-          account_name: 'Infinite Trading Official Treasury',
+          account_name: 'Visionary Trading Investments Official Treasury',
           account_number: '0917 000 0000',
           qr_image: '',
           instructions: 'Send payment to the official account, then attach the screenshot below.',
@@ -4560,14 +4649,14 @@
     if (btnSelfL && btnSelfR && inSelfPos) {
       btnSelfL.onclick = () => {
         btnSelfL.style.border = '2px solid var(--jade)';
-        btnSelfL.style.background = 'rgba(46, 213, 158, 0.16)';
+        btnSelfL.style.background = 'rgba(245, 196, 81, 0.16)';
         btnSelfR.style.border = '1px solid var(--line)';
         btnSelfR.style.background = '';
         inSelfPos.value = 'L';
       };
       btnSelfR.onclick = () => {
         btnSelfR.style.border = '2px solid var(--jade)';
-        btnSelfR.style.background = 'rgba(46, 213, 158, 0.16)';
+        btnSelfR.style.background = 'rgba(245, 196, 81, 0.16)';
         btnSelfL.style.border = '1px solid var(--line)';
         btnSelfL.style.background = '';
         inSelfPos.value = 'R';
@@ -4589,9 +4678,9 @@
         if (btnEncR) {
           btnEncR.classList.add('active');
           btnEncR.style.border = '2.5px solid var(--jade)';
-          btnEncR.style.background = 'rgba(46, 213, 158, 0.16)';
+          btnEncR.style.background = 'rgba(245, 196, 81, 0.16)';
           btnEncR.style.color = 'var(--jade)';
-          btnEncR.style.boxShadow = '0 0 0 3px rgba(46, 213, 158, 0.2)';
+          btnEncR.style.boxShadow = '0 0 0 3px rgba(245, 196, 81, 0.2)';
           btnEncR.innerHTML = '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11L4 12"/></svg></span> RIGHT LEG ▶';
         }
         if (btnEncL) {
@@ -4611,9 +4700,9 @@
         if (btnEncL) {
           btnEncL.classList.add('active');
           btnEncL.style.border = '2.5px solid var(--jade)';
-          btnEncL.style.background = 'rgba(46, 213, 158, 0.16)';
+          btnEncL.style.background = 'rgba(245, 196, 81, 0.16)';
           btnEncL.style.color = 'var(--jade)';
-          btnEncL.style.boxShadow = '0 0 0 3px rgba(46, 213, 158, 0.2)';
+          btnEncL.style.boxShadow = '0 0 0 3px rgba(245, 196, 81, 0.2)';
           btnEncL.innerHTML = '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11L4 12"/></svg></span> ◀ LEFT LEG';
         }
         if (btnEncR) {
@@ -4777,7 +4866,7 @@
 
       const btnOk = document.getElementById('btnConfirmOk');
       const btnCancel = document.getElementById('btnConfirmCancel');
-      btnOk.textContent = confirmText;
+      btnOk.innerHTML = confirmText;
       btnOk.className = `btn ${confirmClass} btn-sm`;
       btnCancel.textContent = cancelText;
 
@@ -4905,7 +4994,7 @@
       if (!listEl) return;
       listEl.innerHTML = `
         <div style="padding:28px;text-align:center;color:var(--muted);font-size:12px;">
-          <div class="spinner" style="width:24px;height:24px;margin:0 auto 8px;border:3px solid rgba(15,122,69,0.2);border-top-color:var(--jade);border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+          <div class="spinner" style="width:24px;height:24px;margin:0 auto 8px;border:3px solid rgba(180,83,9,0.2);border-top-color:var(--jade);border-radius:50%;animation:spin 0.8s linear infinite;"></div>
           Loading earnings records...
         </div>
       `;
@@ -4918,6 +5007,10 @@
           return;
         }
         const data = await res.json();
+        const hiddenEarn = new Set(['matching', 'safety_net', 'profit_sharing', 'binary']);
+        if (Array.isArray(data.records)) {
+          data.records = data.records.filter((rec) => !hiddenEarn.has(rec.category));
+        }
         const totals = data.totals || {};
 
         // Update Summary Cards
@@ -4927,7 +5020,8 @@
         const elMat = document.getElementById('sumMatchingEarnings');
         const elTR = document.getElementById('sumTradeinRefEarnings');
         const elTC = document.getElementById('sumTradeinCycleEarnings');
-        if (elTotal) elTotal.textContent = peso(totals.all || 0);
+        const hiddenTotal = Number(totals.matching || 0) + Number(totals.profit_sharing || 0) + Number(totals.safety_net || 0);
+        if (elTotal) elTotal.textContent = peso(Math.max(0, Number(totals.all || 0) - hiddenTotal));
         if (elDir) elDir.textContent = peso(totals.referral || 0);
         if (elInd) elInd.textContent = peso(totals.indirect || 0);
         if (elMat) elMat.textContent = peso(totals.matching || 0);
@@ -4946,6 +5040,7 @@
           safety_net: { label: 'Safety Net', class: 'badge-indirect', icon: '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 6.5 7 8 4-1.5 7-4 7-8V6z"/></svg></span>' },
           tradein_referral: { label: 'Trade-In Ref', class: 'badge-tradein-ref', icon: '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/></svg></span>' },
           tradein_earnings: { label: 'Trade-In Yield', class: 'badge-tradein-yield', icon: '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>' },
+          capital_back: { label: 'Capital Back', class: 'badge-tradein-yield', icon: '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/></svg></span>' },
         };
 
         listEl.innerHTML = data.records.map(rec => {
@@ -5085,7 +5180,7 @@
       tradeinDropzone.ondragover = (e) => {
         e.preventDefault();
         tradeinDropzone.style.borderColor = 'var(--jade)';
-        tradeinDropzone.style.background = 'rgba(46, 213, 158, 0.12)';
+        tradeinDropzone.style.background = 'rgba(245, 196, 81, 0.12)';
       };
       tradeinDropzone.ondragleave = () => {
         tradeinDropzone.style.borderColor = '';
@@ -5308,8 +5403,8 @@
         icon: '<span class="ui-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>',
         details: [
           { label: 'Capital Amount', val: peso(capital), highlight: true },
-          { label: 'Total Return', val: peso(capital * 1.2) + ' (120% in 12 days)' },
-          { label: 'Payout Cycle', val: peso((capital * 1.2) / 4) + ' every 3 days (4 payouts)' },
+          { label: 'Daily Wave', val: peso(capital * 0.3) + ' × 4 days' },
+          { label: 'Wave 4', val: 'Locked until you reinvest this same entry after wave 3' },
           { label: 'Payment Method', val: payment_method },
           { label: 'Ref / Trx #', val: ref_number || 'N/A' },
           { label: 'Receipt Proof', val: currentTradeinReceipt.name + ' (' + currentTradeinReceipt.size + ')' }
@@ -5404,6 +5499,7 @@
 
     // TradingView — load only when chart enters viewport (saves main-thread + scroll cost)
     function mountTradingViewChart() {
+      return;
       if (window.__itTvChartMounted) return;
       window.__itTvChartMounted = true;
       try {
@@ -5760,6 +5856,43 @@
     load();
   </script>
 
+  <div class="plan-modal" id="modalInvite" hidden>
+    <div class="plan-modal-backdrop" data-close-modal></div>
+    <div class="plan-modal-sheet" style="max-width:520px;">
+      <header class="plan-modal-head">
+        <div>
+          <p class="kicker">Referral Link</p>
+          <h2>Invite Friends</h2>
+        </div>
+        <button class="plan-close" type="button" data-close-modal>×</button>
+      </header>
+      <div class="plan-modal-body">
+        <p class="tiny muted" style="margin:0 0 12px;">Share your referral link. Friends who register with it are counted as your invites.</p>
+        <div class="row" style="gap:8px;">
+          <input id="inviteRefLink" class="in" readonly />
+          <button id="copyInviteRef" type="button" class="btn btn-mint btn-sm">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="plan-modal" id="modalLeaderboard" hidden>
+    <div class="plan-modal-backdrop" data-close-modal></div>
+    <div class="plan-modal-sheet" style="max-width:640px;">
+      <header class="plan-modal-head">
+        <div>
+          <p class="kicker">Leadership Board</p>
+          <h2>Top Earners</h2>
+        </div>
+        <button class="plan-close" type="button" data-close-modal>×</button>
+      </header>
+      <div class="plan-modal-body">
+        <p class="tiny muted" style="margin:0 0 12px;">Top earners ranked by total income, including waves, referral, and capital-back bonuses.</p>
+        <div id="leaderboardList" class="table-wrap"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Mobile Bottom Nav (Mobile Devices Only) -->
   <nav class="mobile-bottom-nav">
     <button type="button" class="bnav-item active" id="bnavHome" onclick="switchMobileBottomTab('bnavHome');">
@@ -5783,7 +5916,7 @@
           <path d="M17 3.13a4 4 0 0 1 0 7.75" />
         </svg>
       </span>
-      <span>MATRIX</span>
+      <span>REF LINK</span>
     </button>
     <button type="button" class="bnav-center-action" id="bnavTradein" onclick="switchMobileBottomTab('bnavTradein');">
       <div class="bnav-center-bubble">
@@ -5793,18 +5926,18 @@
           <polyline points="17 6 23 6 23 12" />
         </svg>
       </div>
-      <span style="font-size:10px;font-weight:800;color:var(--jade);margin-top:2px;">TRADE-IN</span>
+      <span style="font-size:10px;font-weight:800;color:var(--jade);margin-top:2px;">4DTF</span>
     </button>
-    <button type="button" class="bnav-item" id="bnavBuyCode" onclick="switchMobileBottomTab('bnavBuyCode');">
+    <button type="button" class="bnav-item" id="bnavLeaders" onclick="switchMobileBottomTab('bnavLeaders');">
       <span class="bnav-icon">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-          <path d="M3 6h18" />
-          <path d="M16 10a4 4 0 0 1-8 0" />
+          <path d="M8 21h8" />
+          <path d="M12 17v4" />
+          <path d="M7 4h10v5a5 5 0 0 1-10 0z" />
         </svg>
       </span>
-      <span>BUY CODE</span>
+      <span>LEADERS</span>
     </button>
     <button type="button" class="bnav-item" id="bnavCashout" onclick="switchMobileBottomTab('bnavCashout');">
       <span class="bnav-icon">

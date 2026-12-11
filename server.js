@@ -49,12 +49,22 @@ const DIRECT_BONUS = 50;
 const INDIRECT_BONUS = 5;
 const PAIR_BONUS = 50;
 const MAX_PAIRS_PER_DAY = 10;
-const TRADEIN_MIN = 1000;
+const PLAN_4DTF = [
+  { entry: 125, wave: 37.5 },
+  { entry: 250, wave: 75 },
+  { entry: 500, wave: 150 },
+  { entry: 1000, wave: 300 },
+  { entry: 5000, wave: 1500 },
+  { entry: 10000, wave: 3000 },
+  { entry: 20000, wave: 6000 },
+];
+const TRADEIN_MIN = 125;
 const TRADEIN_ROI = 1.2;
-const TRADEIN_DAYS = 12;
-const TRADEIN_PAYOUT_EVERY = 3;
-const TRADEIN_PAYOUTS = TRADEIN_DAYS / TRADEIN_PAYOUT_EVERY;
-const TRADEIN_REF_RATES = [0.1, 0.05, 0.03, 0.02];
+const TRADEIN_DAYS = 4;
+const TRADEIN_PAYOUT_EVERY = 1;
+const TRADEIN_PAYOUTS = 4;
+const TRADEIN_REF_RATES = [0.1, 0.01, 0.01, 0.01];
+const REINVEST_CAPITAL_BACK_EVERY = 8;
 const MAX_TRADEIN_SLOTS = 5;
 const TRADEIN_CYCLE_DURATION_MS = TRADEIN_PAYOUT_EVERY * 24 * 60 * 60 * 1000;
 const MIN_WITHDRAWAL = 100;
@@ -102,6 +112,11 @@ app.get('/desk/:view', (req, res) => {
 
 function money(n) {
   return Math.round(Number(n) * 100) / 100;
+}
+
+function findPlan4dtf(amount) {
+  const n = money(amount);
+  return PLAN_4DTF.find((plan) => plan.entry === n) || null;
 }
 
 function nowIso() {
@@ -405,7 +420,7 @@ function getOfficialMops(data) {
     {
       id: 'mop_default_gcash',
       method: 'GCash',
-      account_name: 'Infinite Trading Official Treasury',
+      account_name: 'Visionary Trading Investments Official Treasury',
       account_number: '0917 000 0000',
       qr_image: '',
       instructions: 'Send payment to the official account, then attach the screenshot below.',
@@ -590,7 +605,7 @@ function payTradeinReferrals(data, buyerId, capital, packageId = null) {
       category: 'tradein_referral',
       amount,
       sourceUserId: buyerId,
-      description: `Trade-In Referral Level ${i + 1} (${Math.round(rate * 100)}%)`,
+      description: `4DTF Referral Level ${i + 1} (${Math.round(rate * 100)}%)`,
       refId: packageId,
     });
   }
@@ -598,6 +613,54 @@ function payTradeinReferrals(data, buyerId, capital, packageId = null) {
 
 function isRolloverTradein(pkg) {
   return Boolean(pkg && (pkg.is_rollover || pkg.rolled_from_package_id));
+}
+
+function countApprovedReinvests(data, userId) {
+  return (data.tradein_packages || []).filter((p) =>
+    Number(p.user_id) === Number(userId)
+    && isRolloverTradein(p)
+    && (p.cycle_status === 'active' || p.cycle_status === 'completed')
+  ).length;
+}
+
+function reinvestProgress(data, userId) {
+  const approved = countApprovedReinvests(data, userId);
+  const remainder = approved % REINVEST_CAPITAL_BACK_EVERY;
+  const until = remainder === 0 ? REINVEST_CAPITAL_BACK_EVERY : REINVEST_CAPITAL_BACK_EVERY - remainder;
+  return {
+    approved,
+    every: REINVEST_CAPITAL_BACK_EVERY,
+    until_capital_back: until,
+  };
+}
+
+function payReinvestCapitalBack(data, pkg) {
+  const count = countApprovedReinvests(data, pkg.user_id);
+  pkg.reinvest_number = count;
+  const remainder = count % REINVEST_CAPITAL_BACK_EVERY;
+  if (count <= 0 || remainder !== 0) {
+    return {
+      paid: false,
+      reinvest_number: count,
+      until_capital_back: remainder === 0 ? REINVEST_CAPITAL_BACK_EVERY : REINVEST_CAPITAL_BACK_EVERY - remainder,
+    };
+  }
+  const wallet = data.wallets.find((x) => Number(x.user_id) === Number(pkg.user_id));
+  const amount = money(pkg.capital);
+  if (!wallet || amount <= 0) {
+    return { paid: false, reinvest_number: count, until_capital_back: REINVEST_CAPITAL_BACK_EVERY };
+  }
+  wallet.tradein_cycle_balance = money(Number(wallet.tradein_cycle_balance || 0) + amount);
+  pkg.capital_back_paid = true;
+  pkg.capital_back_amount = amount;
+  logEarning(data, {
+    userId: pkg.user_id,
+    category: 'capital_back',
+    amount,
+    description: `8th Reinvest Capital Back Bonus (reinvest ${count})`,
+    refId: pkg.id,
+  });
+  return { paid: true, amount, reinvest_number: count, until_capital_back: REINVEST_CAPITAL_BACK_EVERY };
 }
 
 function tradeinOccupiesSlot(pkg) {
@@ -698,12 +761,12 @@ function getPackageCycleInfo(pkg) {
       capital_rolled_over: capitalRolledOver,
       is_rollover: isRolloverTradein(pkg),
       status_label: rolloverPending
-        ? 'Cycle 4 Ready — rollover pending admin approval'
+        ? 'Wave 4 ready — reinvest waiting for admin approval'
         : rolloverRequired
-          ? 'Cycle 4 Ready — roll over full capital to claim'
+          ? 'Wave 4 locked — reinvest a new 4DTF plan to claim'
           : isFinalCycle
-            ? 'Cycle 4 Ready to Claim'
-            : `Cycle ${readyCycle} Ready to Claim! (Cycle ${readyCycle + 1} Paused)`,
+            ? 'Wave 4 ready to claim'
+            : `Wave ${readyCycle} ready to claim`,
     };
   }
 
@@ -736,7 +799,7 @@ function getPackageCycleInfo(pkg) {
     rollover_capital: money(pkg.capital),
     capital_rolled_over: capitalRolledOver,
     is_rollover: isRolloverTradein(pkg),
-    status_label: `Cycle ${completed + 1} Running (${remainingHours}h remaining)`,
+    status_label: `Wave ${completed + 1} running (${remainingHours}h remaining)`,
   };
 }
 
@@ -860,6 +923,9 @@ app.get('/api/config', (_req, res) => {
     tradeinDays: TRADEIN_DAYS,
     tradeinPayoutEvery: TRADEIN_PAYOUT_EVERY,
     tradeinRefRates: TRADEIN_REF_RATES,
+    referralOnReinvest: false,
+    reinvestCapitalBackEvery: REINVEST_CAPITAL_BACK_EVERY,
+    plan4dtf: PLAN_4DTF,
     minWithdrawal: MIN_WITHDRAWAL,
     withdrawalFeeTiers: [
       { max: 1000, rate: 0.12 },
@@ -1313,6 +1379,7 @@ app.get('/api/dashboard', auth, async (req, res) => {
   res.json({
     user,
     packages: enrichedPackages,
+    reinvest_progress: reinvestProgress(data, req.user.id),
     tradein_slots: {
       max: maxTradeinSlots,
       active: occupiedTradeinCount,
@@ -1368,6 +1435,24 @@ app.get('/api/dashboard', auth, async (req, res) => {
       },
     },
   });
+});
+
+app.get('/api/leaderboard', auth, (req, res) => {
+  const data = db.getStore();
+  const leaders = (data.users || [])
+    .filter((u) => u.role !== 'admin')
+    .map((u) => {
+      const qual = db.getProfitShareQualification(u.id, data);
+      return {
+        username: u.username || u.mobile_number || ('Member ' + u.id),
+        total_income: qual.verified_income,
+        status: u.status,
+      };
+    })
+    .sort((a, b) => b.total_income - a.total_income || String(a.username).localeCompare(String(b.username)))
+    .slice(0, 20)
+    .map((row, index) => ({ rank: index + 1, ...row }));
+  res.json({ leaders });
 });
 
 app.get('/api/tree', auth, async (req, res) => {
@@ -1451,10 +1536,11 @@ app.get('/api/tree', auth, async (req, res) => {
 });
 
 app.post('/api/tradein/purchase', auth, async (req, res) => {
-  const capital = money(req.body.capital);
-  if (!Number.isFinite(capital) || capital < TRADEIN_MIN) {
-    return res.status(400).json({ error: `Minimum trade-in capital is ₱${TRADEIN_MIN}.` });
+  const plan = findPlan4dtf(req.body.capital);
+  if (!plan) {
+    return res.status(400).json({ error: 'Choose a 4DTF entry: ₱125, ₱250, ₱500, ₱1,000, ₱5,000, ₱10,000, or ₱20,000.' });
   }
+  const capital = plan.entry;
 
   const ref_number = String(req.body.ref_number || '').trim();
   const payment_method = String(req.body.payment_method || 'GCash').trim();
@@ -1474,7 +1560,7 @@ app.post('/api/tradein/purchase', auth, async (req, res) => {
         (p) => p.user_id === req.user.id && tradeinOccupiesSlot(p)
       );
       if (occupied.length >= maxSlots) {
-        const err = new Error(`Trade-In Slots Full: You have reached the maximum capacity of ${maxSlots} active trade-in slots. Please complete an existing 4-cycle package before opening a new slot.`);
+        const err = new Error(`Trade-In Slots Full: You have reached the maximum capacity of ${maxSlots} active 4DTF plans. Finish a plan before opening a new one.`);
         err.status = 400;
         throw err;
       }
@@ -1482,7 +1568,8 @@ app.post('/api/tradein/purchase', auth, async (req, res) => {
       const created = db.insert('tradein_packages', {
         user_id: req.user.id,
         capital,
-        total_return: money(capital * TRADEIN_ROI),
+        total_return: money(plan.wave * TRADEIN_PAYOUTS),
+        daily_wave: plan.wave,
         start_date: null,
         cycle_start_date: null,
         cycle_status: 'pending',
@@ -1611,18 +1698,18 @@ app.post('/api/tradein/claim/:id', auth, async (req, res) => {
 
       const cycleInfo = getPackageCycleInfo(pkg);
       if (cycleInfo.rollover_pending) {
-        const err = new Error('Your rollover is waiting for admin approval. Cycle 4 can be claimed after the rollover is approved.');
+        const err = new Error('Your reinvest is waiting for admin approval. Wave 4 can be claimed after the new plan is approved.');
         err.status = 400;
         throw err;
       }
       if (cycleInfo.rollover_required) {
-        const err = new Error(`Roll over the full capital of ₱${money(pkg.capital).toLocaleString('en-PH')} and wait for admin approval before claiming Cycle 4.`);
+        const err = new Error('Reinvest a new 4DTF plan and wait for admin approval before claiming Wave 4.');
         err.status = 400;
         throw err;
       }
       if (!cycleInfo.can_claim || cycleInfo.claimable_amount <= 0) {
         const remainingHours = cycleInfo.next_payout_in_hours !== null ? ` (next payout in ~${cycleInfo.next_payout_in_hours}h)` : '';
-        const err = new Error(`Payout for Cycle ${Number(pkg.payouts_completed || 0) + 1} is not yet ready to claim${remainingHours}. Each cycle takes 3 full days.`);
+        const err = new Error(`Wave ${Number(pkg.payouts_completed || 0) + 1} is not ready to claim yet${remainingHours}. Each wave takes 1 full day.`);
         err.status = 400;
         throw err;
       }
@@ -1645,7 +1732,7 @@ app.post('/api/tradein/claim/:id', auth, async (req, res) => {
         category: 'tradein_earnings',
         amount: claimedAmount,
         sourceUserId: pkg.user_id,
-        description: `Trade-In Cycle ${pkg.payouts_completed}/${TRADEIN_PAYOUTS} Payout Claim`,
+        description: `4DTF Wave ${pkg.payouts_completed}/${TRADEIN_PAYOUTS} claim`,
         refId: pkg.id,
       });
 
@@ -1714,7 +1801,7 @@ app.post('/api/tradein/rollover/:id', auth, async (req, res) => {
       }
       const completed = Number(pkg.payouts_completed || 0);
       if (completed !== TRADEIN_PAYOUTS - 1) {
-        const err = new Error(`Rollover is only available on Cycle 4 (after claiming Cycle ${TRADEIN_PAYOUTS - 1}). Currently at ${completed}/${TRADEIN_PAYOUTS} payouts claimed.`);
+        const err = new Error(`Reinvest opens after Wave 3 is claimed. This plan is at ${completed}/${TRADEIN_PAYOUTS} waves.`);
         err.status = 400;
         throw err;
       }
@@ -1738,12 +1825,25 @@ app.post('/api/tradein/rollover/:id', auth, async (req, res) => {
         throw err;
       }
 
-      const capital = money(pkg.capital);
+      const plan = findPlan4dtf(pkg.capital);
+      if (!plan) {
+        const err = new Error('This plan is not a 4DTF entry, so it cannot be reinvested.');
+        err.status = 400;
+        throw err;
+      }
+      const requested = req.body.capital != null && req.body.capital !== '' ? money(req.body.capital) : plan.entry;
+      if (requested !== plan.entry) {
+        const err = new Error(`Reinvest the same entry of ₱${plan.entry.toLocaleString('en-PH')} to claim wave 4.`);
+        err.status = 400;
+        throw err;
+      }
+      const capital = plan.entry;
       const now = nowIso();
       const rolled = db.insert('tradein_packages', {
         user_id: pkg.user_id,
         capital,
-        total_return: money(capital * TRADEIN_ROI),
+        total_return: money(plan.wave * TRADEIN_PAYOUTS),
+        daily_wave: plan.wave,
         start_date: null,
         cycle_start_date: null,
         cycle_status: 'pending',
@@ -2707,13 +2807,22 @@ app.post('/api/admin/tradein/:id/approve', auth, adminOnly, async (req, res) => 
           source.rolled_over_package_id = p.id;
         }
       }
-      payTradeinReferrals(data, p.user_id, p.capital, p.id);
+      const capitalBack = isRolloverTradein(p)
+        ? payReinvestCapitalBack(data, p)
+        : null;
+      if (!isRolloverTradein(p)) {
+        payTradeinReferrals(data, p.user_id, p.capital, p.id);
+      }
       db.ingestTradeinEntryPool(data, p.capital);
       const buyer = data.users.find((u) => u.id === p.user_id);
       if (buyer) db.syncUserDownlineFields(buyer, data);
-      return p;
+      return { package: p, capital_back: capitalBack };
     });
-    res.json({ ok: true, package: { ...pkg, cycle_info: getPackageCycleInfo(pkg) } });
+    res.json({
+      ok: true,
+      package: { ...pkg.package, cycle_info: getPackageCycleInfo(pkg.package) },
+      capital_back: pkg.capital_back,
+    });
   } catch (err) {
     if (err.status) return res.status(err.status).json({ error: err.message });
     console.error(err);
@@ -3263,7 +3372,7 @@ async function start() {
     processTradeinYields().catch((err) => console.error('yield job', err));
   }, 60 * 60 * 1000);
   app.listen(PORT, () => {
-    console.log(`Infinite Trading running on http://localhost:${PORT}`);
+    console.log(`Visionary Trading Investments running on http://localhost:${PORT}`);
   });
 }
 
